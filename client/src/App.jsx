@@ -18,9 +18,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import "./App.css";
-
-const API = "http://localhost:5000";
-
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const MAX = { keywords: 40, sections: 20, length: 15, verbs: 15, contact: 10 };
 const LABELS = {
   keywords: "Keywords",
