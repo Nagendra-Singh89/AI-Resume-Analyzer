@@ -29,10 +29,12 @@ app.delete("/api/history/:id", async (req, res) => {
   try {
     await Analysis.findByIdAndDelete(req.params.id);
     res.json({ ok: true });
-  } catch (err) {
-    res.status(400).json({ error: "Invalid id" });
+  } 
+     catch (err) {
+    console.log("UPLOAD ERROR:", err.message, "| file:", req.file?.originalname, req.file?.size);
+    res.status(500).json({ error: "Could not read file: " + err.message });
   }
-});
+  });
 
 app.post("/api/upload", upload.single("resume"), async (req, res) => {
   try {
