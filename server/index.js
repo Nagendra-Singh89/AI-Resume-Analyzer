@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 import dns from "node:dns";
 import multer from "multer";
 import mammoth from "mammoth";
-import pdf from "pdf-parse/lib/pdf-parse.js";
+import { extractText, getDocumentProxy } from "unpdf";
 import { findSkills, findSections } from "./utils/skills.js";
 import { calculateATS } from "./utils/ats.js";
 import Analysis from "./models/Analysis.js";
@@ -43,9 +43,11 @@ app.post("/api/upload", upload.single("resume"), async (req, res) => {
     const name = req.file.originalname.toLowerCase();
     let text = "";
 
-    if (name.endsWith(".pdf")) {
-      const data = await pdf(req.file.buffer);
-      text = data.text;
+      if (name.endsWith(".pdf")) {
+      const pdfDoc = await getDocumentProxy(new Uint8Array(req.file.buffer));
+      const { text: pdfText } = await extractText(pdfDoc, { mergePages: true });
+      text = pdfText;
+    
     } else if (name.endsWith(".docx")) {
       const result = await mammoth.extractRawText({ buffer: req.file.buffer });
       text = result.value;
