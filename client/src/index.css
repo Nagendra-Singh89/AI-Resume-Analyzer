@@ -127,3 +127,34 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+
+/* Make text readable in both light and dark mode */
+.dash h1,
+.dash h2,
+.dash h3,
+.dash strong,
+.dash p,
+.dash li,
+.dash td,
+.dash label {
+  color: var(--text);
+}
+
+.dash .muted,
+.dash .topbar p,
+.dash th,
+.dash small,
+.dash .drop,
+.dash .gauge-center span {
+  color: var(--muted);
+}
+
+.dash .drop.over,
+.dash .drop:hover { color: var(--primary); }
+.dash .error { color: #ef4444; }
+.dash .del { color: #ef4444; }
+.dash .chip { color: #1f2437; }
+.dash .badge,
+.dash .btn { color: #fff; }
